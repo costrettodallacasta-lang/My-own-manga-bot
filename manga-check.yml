@@ -1,0 +1,19 @@
+name: manga-check
+
+on:
+  schedule:
+    - cron: "23 6 * * *"   # daily, 06:23 UTC (off the hour = fewer GH delays)
+  workflow_dispatch:        # lets you trigger it manually from the Actions tab
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check for new chapters
+        run: python tracker.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
