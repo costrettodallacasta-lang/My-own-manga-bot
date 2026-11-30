@@ -21,7 +21,7 @@ import urllib.request
 # ---- config -----------------------------------------------------------------
 # manga UUID -> title to show in Discord
 TRACKED = {
-    # "32d76d17-ff28-4e4a-bbf2-40c00a1e3b1f": "Berserk",
+    # "a1c7c817-4e59-43b7-9365-09675a149a6f": "one-piece",
     # "a96676e5-8ae2-425e-b549-7f15dd07a4cb": "One Piece",
 }
 
