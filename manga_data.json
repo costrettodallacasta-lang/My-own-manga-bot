@@ -1,7 +1,0 @@
-{
-  "One Piece": {
-    "url": "https://example-manga-site.com/manga/one-piece/",
-    "selector": ".wp-manga-chapter a, a[href*='chapter']",
-    "last_chapter": ""
-  }
-}
