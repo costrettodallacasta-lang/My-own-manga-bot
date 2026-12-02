@@ -2,7 +2,7 @@ name: Check manga updates
 
 on:
   schedule:
-    - cron: "*/20 * * * *"   # every 20 min (GitHub may delay runs)
+    - cron: "25 */6 * * *"   # every 20 min (GitHub may delay runs)
   workflow_dispatch:           # "Run workflow" button
   push:
     paths: ["manga.json"]      # run right after you add a manga
