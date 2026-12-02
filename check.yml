@@ -1,0 +1,44 @@
+name: Check manga updates
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"   # every 20 min (GitHub may delay runs)
+  workflow_dispatch:           # "Run workflow" button
+  push:
+    paths: ["manga.json"]      # run right after you add a manga
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manga-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Check for new chapters
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python check.py
+
+      - name: Save state
+        run: |
+          if ! git diff --quiet state.json; then
+            git config user.name "manga-bot"
+            git config user.email "manga-bot@users.noreply.github.com"
+            git add state.json
+            git commit -m "Update seen chapters"
+            git pull --rebase
+            git push
+          fi
